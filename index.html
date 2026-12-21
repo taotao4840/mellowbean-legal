@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轻咖好眠 MellowBean — Privacy Policy & Support</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --amber: #f5b963;
+      --teal: #5eead4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(245,185,99,0.16), transparent 42%),
+                  radial-gradient(circle at 82% 75%, rgba(94,234,212,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      backdrop-filter: blur(20px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #0b0e14;
+      background: var(--amber);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: -0.02em; }
+    p { margin: 0 0 24px; color: var(--muted); line-height: 1.7; font-size: 15px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    a.card-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    a.card-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245,185,99,0.55);
+    }
+    .card-link strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--amber); }
+    .card-link span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    footer { margin-top: 26px; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge">MELLOWBEAN · 轻咖好眠</div>
+    <h1>轻咖好眠 MellowBean</h1>
+    <p>一款纯本地优先的咖啡因代谢追踪与好眠预测 iOS / watchOS 应用。记录每日咖啡摄入、推算安心入睡时刻，并通过 Apple 健康校准专属代谢半衰期。</p>
+    <div class="grid">
+      <a class="card-link" href="./privacy.html">
+        <strong>隐私政策 · Privacy Policy</strong>
+        <span>中 / EN / 日本語 / 한국어 四语完整隐私声明</span>
+      </a>
+      <a class="card-link" href="./support.html">
+        <strong>技术支持 · Support &amp; FAQ</strong>
+        <span>恢复购买、优惠码兑换、备份迁移与联系作者</span>
+      </a>
+    </div>
+    <footer>© 2026 MellowBean (轻咖好眠). All rights reserved.</footer>
+  </main>
+</body>
+</html>

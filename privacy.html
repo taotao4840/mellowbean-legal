@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · 轻咖好眠 MellowBean</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.11);
+      --amber: #f5b963;
+      --teal: #5eead4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 18% 6%, rgba(245,185,99,0.14), transparent 36%),
+                  radial-gradient(circle at 86% 72%, rgba(94,234,212,0.11), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand { color: var(--amber); font-weight: 700; text-decoration: none; font-size: 15px; }
+    .lang-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--amber);
+      color: #0b0e14;
+      border-color: var(--amber);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    h2 { margin: 24px 0 8px; font-size: 17px; color: var(--teal); }
+    p, li { color: #d1d5db; font-size: 14.5px; }
+    ul { padding-left: 20px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--amber); }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer { margin-top: 26px; text-align: center; font-size: 12.5px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="./index.html">← 轻咖好眠 MellowBean</a>
+      <div class="lang-tabs" role="tablist">
+        <button class="lang-btn active" onclick="setLang('zh')">简体中文</button>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+      </div>
+    </div>
+
+    <article class="card">
+      <!-- 简体中文 -->
+      <section id="lang-zh" class="lang-section active">
+        <h1>隐私政策</h1>
+        <div class="meta">生效日期：2026 年 12 月 · 适用应用：轻咖好眠（MellowBean）iOS / watchOS</div>
+        <p>轻咖好眠（MellowBean）高度重视你的隐私。我们秉持<strong>「纯本地优先、零账号、零追踪」</strong>的设计原则：你无需注册账号，开发者不会架设任何服务器收集、上传或出售你的个人数据。</p>
+
+        <h2>1. 我们不收集的数据</h2>
+        <ul>
+          <li>不收集姓名、手机号、邮箱、设备广告标识符（IDFA）或精确地理位置。</li>
+          <li>不接入任何第三方广告 SDK、行为统计 SDK 或跨 App 追踪组件。</li>
+        </ul>
+
+        <h2>2. 本地存储与跨组件同步</h2>
+        <p>你的每日咖啡记录、自定义常喝清单、半衰期与安心入睡线等参数，均保存在你设备的本地存储与 App Group 容器中，仅用于在主 App、桌面小组件、灵动岛及 Apple Watch 之间同步显示。</p>
+
+        <h2>3. 订单截图离线 OCR 识别</h2>
+        <p>当你使用「轻点背面」或相册导入功能识别咖啡订单截图时，所有图像识别均通过苹果系统自带的 <strong>Apple Vision 框架在你本机离线完成</strong>。你的截图不会被上传到任何外部服务器，也不会被开发者留存。</p>
+
+        <h2>4. Apple 健康（HealthKit）数据使用说明</h2>
+        <p>在你主动授权后，轻咖好眠仅以<strong>只读方式</strong>访问 Apple 健康中的睡眠分析、夜间心率及心率变异性（HRV）数据，且仅用于在本机为你提供睡眠归因分析与咖啡因半衰期校准。</p>
+        <ul>
+          <li>我们绝不将你的 Apple 健康数据上传至开发者服务器。</li>
+          <li>绝不将健康数据用于广告投放、用户画像、数据交易或向任何第三方共享。</li>
+          <li>你可以随时在 iPhone「设置 → 健康 → 数据访问与设备」中撤销授权。</li>
+        </ul>
+
+        <h2>5. iCloud 自动同步（可选 Pro 功能）</h2>
+        <p>若你开启 iCloud 自动同步，你的咖啡记录与代谢参数仅会通过 Apple 提供的私人 iCloud 容器在你的个人设备间加密同步，开发者无法读取或访问你的 iCloud 数据。</p>
+
+        <h2>6. 应用内购买与订阅</h2>
+        <p>所有付费与订阅交易均由 Apple App Store 通过 StoreKit 安全处理，开发者不会接触你的银行卡或支付凭证。</p>
+
+        <h2>7. 联系我们</h2>
+        <p>如对本隐私政策有任何疑问，请通过技术支持页面或邮件联系：<a href="mailto:286848098@qq.com">286848098@qq.com</a>（或访问 <a href="./support.html">技术支持与常见问题</a>）。</p>
+      </section>
+
+      <!-- English -->
+      <section id="lang-en" class="lang-section">
+        <h1>Privacy Policy</h1>
+        <div class="meta">Effective Date: December 2026 · App: MellowBean (iOS &amp; watchOS)</div>
+        <p>MellowBean is built on a <strong>local-first, zero-account, zero-tracking</strong> philosophy. You never need to create an account, and the developer operates no backend servers to collect, store, or sell your personal data.</p>
+
+        <h2>1. Data We Do Not Collect</h2>
+        <ul>
+          <li>We do not collect your name, email address, phone number, advertising identifier (IDFA), or location.</li>
+          <li>We integrate zero third-party advertising SDKs, analytics SDKs, or cross-app tracking tools.</li>
+        </ul>
+
+        <h2>2. On-Device Storage &amp; App Group Sync</h2>
+        <p>Your coffee logs, custom drinks, caffeine half-life, and safe-sleep threshold are stored locally on your device and shared via Apple's App Group container strictly to keep the iOS app, Widgets, Live Activities, and Apple Watch companion in sync.</p>
+
+        <h2>3. Offline Order Screenshot OCR</h2>
+        <p>When you scan a coffee order screenshot via Back Tap or Photos, text recognition runs <strong>100% offline on-device using Apple's Vision framework</strong>. Your screenshots are never uploaded to external servers or retained by the developer.</p>
+
+        <h2>4. Apple Health (HealthKit) Data</h2>
+        <p>With your explicit permission, MellowBean requests <strong>read-only access</strong> to Apple Health sleep analysis, nocturnal heart rate, and HRV data solely to compute personalized sleep insights and caffeine half-life calibration on your device.</p>
+        <ul>
+          <li>HealthKit data is never transmitted to developer servers.</li>
+          <li>HealthKit data is never used for advertising, marketing, data brokerage, or shared with third parties.</li>
+          <li>You can revoke Health permissions at any time in iOS Settings &gt; Health &gt; Data Access &amp; Devices.</li>
+        </ul>
+
+        <h2>5. Optional iCloud Sync (Pro)</h2>
+        <p>If enabled, your records and preferences sync across your own Apple devices using your private Apple iCloud container. The developer has no access to your iCloud data.</p>
+
+        <h2>6. In-App Purchases &amp; Subscriptions</h2>
+        <p>All purchases and subscriptions are processed securely by Apple via App Store / StoreKit. We never see or store your payment information.</p>
+
+        <h2>7. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please contact <a href="mailto:286848098@qq.com">286848098@qq.com</a> or visit our <a href="./support.html">Support Page</a>.</p>
+      </section>
+
+      <!-- 日本語 -->
+      <section id="lang-ja" class="lang-section">
+        <h1>プライバシーポリシー</h1>
+        <div class="meta">発効日：2026年12月 · 対象アプリ：MellowBean（iOS / watchOS）</div>
+        <p>MellowBean は<strong>「ローカル優先・アカウント不要・トラッキングなし」</strong>を原則として設計されています。開発者は個人データを収集・保存・販売する外部サーバーを一切運営していません。</p>
+
+        <h2>1. 収集しないデータ</h2>
+        <ul>
+          <li>氏名、メールアドレス、電話番号、広告識別子（IDFA）、位置情報は一切収集しません。</li>
+          <li>第三者の広告 SDK やアクセス解析 SDK は組み込んでいません。</li>
+        </ul>
+
+        <h2>2. 端末内保存と同期</h2>
+        <p>コーヒー記録、カスタムドリンク、半減期・就寝安心ラインなどの設定は端末内および App Group に保存され、ウィジェット・ライブアクティビティ・Apple Watch との表示同期にのみ使用されます。</p>
+
+        <h2>3. 注文スクショのオフライン OCR</h2>
+        <p>背面タップや写真からの注文スクリーンショット認識は、すべて <strong>Apple Vision フレームワークにより端末内でオフライン処理</strong>されます。画像が外部サーバーへ送信されることはありません。</p>
+
+        <h2>4. Apple ヘルスケア（HealthKit）データ</h2>
+        <p>お客様の許可を得た場合に限り、睡眠・夜間心拍数・HRV データを<strong>読み取り専用</strong>で参照し、端末内での睡眠分析およびカフェイン半減期の補正にのみ利用します。ヘルスケアデータを広告目的で使用したり第三者へ共有したりすることは一切ありません。</p>
+
+        <h2>5. iCloud 同期（Pro 機能）</h2>
+        <p>iCloud 同期を有効にした場合、データはお客様専用の Apple iCloud コンテナ経由で同期されます。開発者が閲覧することはできません。</p>
+
+        <h2>6. お問い合わせ</h2>
+        <p>プライバシーに関するご質問は <a href="mailto:286848098@qq.com">286848098@qq.com</a> または <a href="./support.html">サポートページ</a> よりご連絡ください。</p>
+      </section>
+
+      <!-- 한국어 -->
+      <section id="lang-ko" class="lang-section">
+        <h1>개인정보 처리방침</h1>
+        <div class="meta">시행일: 2026년 12월 · 대상 앱: MellowBean (iOS / watchOS)</div>
+        <p>MellowBean은 <strong>로컬 우선, 회원가입 없음, 추적 없음</strong> 원칙으로 설계되었습니다. 개발자는 사용자의 개인정보를 수집하거나 판매하는 어떠한 외부 서버도 운영하지 않습니다.</p>
+
+        <h2>1. 수집하지 않는 정보</h2>
+        <ul>
+          <li>이름, 이메일, 전화번호, 광고 식별자(IDFA), 위치 정보를 수집하지 않습니다.</li>
+          <li>제3자 광고 SDK나 추적 분석 SDK를 포함하지 않습니다.</li>
+        </ul>
+
+        <h2>2. 기기 내 저장 및 위젯/워치 동기화</h2>
+        <p>커피 기록, 커스텀 음료, 반감기 및 안심 수면 기준선 설정은 사용자 기기와 App Group에만 저장되어 위젯, 실시간 현황, Apple Watch 표시 동기화 용도로만 사용됩니다.</p>
+
+        <h2>3. 주문 스크린샷 오프라인 OCR</h2>
+        <p>뒷면 탭 또는 사진 불러오기를 통한 주문 스크린샷 인식은 <strong>Apple Vision 프레임워크로 기기 내에서 100% 오프라인 처리</strong>되며 외부 서버로 전송되지 않습니다.</p>
+
+        <h2>4. Apple 건강(HealthKit) 데이터</h2>
+        <p>사용자가 명시적으로 허용한 경우에만 수면, 야간 심박수, HRV 데이터를 <strong>읽기 전용</strong>으로 조회하여 기기 내 카페인 반감기 보정에만 사용합니다. 건강 데이터는 광고·마케팅이나 제3자 공유에 절대 사용되지 않습니다.</p>
+
+        <h2>5. iCloud 동기화 (선택적 Pro 기능)</h2>
+        <p>iCloud 동기화를 켜면 사용자의 개인 Apple iCloud 컨테이너를 통해서만 기기 간 동기화되며 개발자는 접근할 수 없습니다.</p>
+
+        <h2>6. 문의하기</h2>
+        <p>관련 문의는 <a href="mailto:286848098@qq.com">286848098@qq.com</a> 또는 <a href="./support.html">고객 지원 페이지</a>로 연락해 주세요.</p>
+      </section>
+    </article>
+
+    <footer>© 2026 MellowBean (轻咖好眠) · <a href="./support.html">Support</a></footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+      const idx = { zh: 0, en: 1, ja: 2, ko: 3 }[lang] || 0;
+      document.querySelectorAll('.lang-btn')[idx].classList.add('active');
+    }
+    const navLang = (navigator.language || '').toLowerCase();
+    if (navLang.startsWith('en')) setLang('en');
+    else if (navLang.startsWith('ja')) setLang('ja');
+    else if (navLang.startsWith('ko')) setLang('ko');
+  </script>
+</body>
+</html>

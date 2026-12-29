@@ -3,93 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>轻咖好眠 MellowBean — Privacy Policy & Support</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>轻咖好眠 MellowBean — Privacy Policy &amp; Support</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.12);
-      --amber: #f5b963;
-      --teal: #5eead4;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --canvas: #F4EFE6;
+      --surface: #FBF8F2;
+      --surface-elevated: #FFFDF9;
+      --surface-recessed: #EAE3D6;
+      --ink-primary: #1D1714;
+      --ink-secondary: #66594F;
+      --ink-tertiary: #74685E;
+      --hairline: rgba(36, 26, 19, 0.10);
+      --hairline-strong: rgba(36, 26, 19, 0.18);
+      --crema: #B85326;
+      --sage: #2C7A6C;
+      --cta-bg: #1D1714;
+      --cta-fg: #FAF7F1;
+      --skylight: rgba(184, 83, 38, 0.06);
+      --card-shadow: 0 2px 12px rgba(36, 24, 14, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #110E0C;
+        --surface: #1B1714;
+        --surface-elevated: #25201C;
+        --surface-recessed: #221D19;
+        --ink-primary: #F3EDE2;
+        --ink-secondary: #A99C90;
+        --ink-tertiary: #8C8076;
+        --hairline: rgba(244, 234, 218, 0.10);
+        --hairline-strong: rgba(244, 234, 218, 0.18);
+        --crema: #E18649;
+        --sage: #63B0A2;
+        --cta-bg: #EFE8DC;
+        --cta-fg: #16120F;
+        --skylight: rgba(225, 134, 73, 0.08);
+        --card-shadow: none;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 20% 10%, rgba(245,185,99,0.16), transparent 42%),
-                  radial-gradient(circle at 82% 75%, rgba(94,234,212,0.12), transparent 45%),
-                  var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background-color: var(--canvas);
+      background-image: linear-gradient(180deg, var(--skylight) 0%, transparent 42%);
+      color: var(--ink-primary);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px;
+      padding: 32px 18px;
+      -webkit-font-smoothing: antialiased;
     }
     .wrap {
       width: 100%;
-      max-width: 680px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      max-width: 660px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       border-radius: 24px;
-      padding: 36px 28px;
-      backdrop-filter: blur(20px);
+      padding: 38px 30px 30px;
+      box-shadow: var(--card-shadow);
     }
-    .badge {
-      display: inline-block;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    .eyebrow-label {
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #0b0e14;
-      background: var(--amber);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crema);
     }
-    h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: -0.02em; }
-    p { margin: 0 0 24px; color: var(--muted); line-height: 1.7; font-size: 15px; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+      font-size: 15px;
+    }
+    .divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 0 0 22px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-recessed);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-crema { background: var(--crema); }
+    .dot-sage { background: var(--sage); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
     }
     a.card-link {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       text-decoration: none;
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      color: var(--ink-primary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 20px 20px 18px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
     a.card-link:hover {
       transform: translateY(-2px);
-      border-color: rgba(245,185,99,0.55);
+      border-color: var(--hairline-strong);
     }
-    .card-link strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--amber); }
-    .card-link span { font-size: 13px; color: var(--muted); line-height: 1.5; }
-    footer { margin-top: 26px; font-size: 12px; color: #6b7280; }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .card-link strong {
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+    .arrow {
+      font-size: 14px;
+      color: var(--crema);
+      font-weight: 600;
+    }
+    .card-link span {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+    footer a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--crema); }
+    @media (max-width: 480px) {
+      .wrap { padding: 28px 20px 24px; }
+      h1 { font-size: 26px; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="badge">MELLOWBEAN · 轻咖好眠</div>
+    <div class="eyebrow">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <g transform="rotate(-21 14 14)">
+          <ellipse cx="14" cy="14" rx="9.2" ry="11.2" fill="currentColor" fill-opacity="0.10" style="color: var(--crema);" />
+          <ellipse cx="14" cy="14" rx="9.2" ry="11.2" stroke="currentColor" stroke-width="1.8" style="color: var(--ink-primary);" />
+          <path d="M14.7 4.9C10.1 11.4 17.9 16.6 13.3 23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--crema);" />
+        </g>
+        <circle cx="23.4" cy="6.6" r="2.0" fill="currentColor" style="color: var(--sage);" />
+      </svg>
+      <span class="eyebrow-label">MellowBean · 轻咖好眠</span>
+    </div>
+
     <h1>轻咖好眠 MellowBean</h1>
-    <p>一款纯本地优先的咖啡因代谢追踪与好眠预测 iOS / watchOS 应用。记录每日咖啡摄入、推算安心入睡时刻，并通过 Apple 健康校准专属代谢半衰期。</p>
+    <p class="lead">一款纯本地优先、零账号零广告的咖啡因代谢追踪与好眠预测 iOS / watchOS 应用。涵盖全球 157 款实测饮品、24 小时实时曲线、长按入睡预演与 Apple 健康半衰期校准。</p>
+
+    <div class="pills">
+      <span class="pill"><i class="dot dot-crema"></i>24h 实时代谢曲线</span>
+      <span class="pill"><i class="dot dot-crema"></i>157 款全球实测饮品</span>
+      <span class="pill"><i class="dot dot-sage"></i>Apple 健康校准</span>
+      <span class="pill"><i class="dot dot-sage"></i>零账号纯本地隐私</span>
+    </div>
+
+    <div class="divider"></div>
+
     <div class="grid">
       <a class="card-link" href="./privacy.html">
-        <strong>隐私政策 · Privacy Policy</strong>
-        <span>中 / EN / 日本語 / 한국어 四语完整隐私声明</span>
+        <div class="card-top">
+          <strong>隐私政策 · Privacy Policy</strong>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <span>简体中文 / English / 日本語 / 한국어 四语完整隐私声明与 HealthKit 数据说明</span>
       </a>
       <a class="card-link" href="./support.html">
-        <strong>技术支持 · Support &amp; FAQ</strong>
-        <span>恢复购买、优惠码兑换、备份迁移与联系作者</span>
+        <div class="card-top">
+          <strong>技术支持 · Support &amp; FAQ</strong>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <span>恢复购买、优惠码兑换、iCloud 备份迁移与独立开发者直接联系</span>
       </a>
     </div>
-    <footer>© 2026 MellowBean (轻咖好眠). All rights reserved.</footer>
+
+    <footer>
+      <span>© 2026 MellowBean (轻咖好眠). All rights reserved.</span>
+      <a href="mailto:276848098@qq.com">276848098@qq.com</a>
+    </footer>
   </main>
 </body>
 </html>

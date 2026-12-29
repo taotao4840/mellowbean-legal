@@ -3,75 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>Support &amp; FAQ · 轻咖好眠 MellowBean</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.11);
-      --amber: #f5b963;
-      --teal: #5eead4;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --canvas: #F4EFE6;
+      --surface: #FBF8F2;
+      --surface-recessed: #EAE3D6;
+      --ink-primary: #1D1714;
+      --ink-secondary: #66594F;
+      --ink-tertiary: #74685E;
+      --hairline: rgba(36, 26, 19, 0.10);
+      --hairline-strong: rgba(36, 26, 19, 0.18);
+      --crema: #B85326;
+      --sage: #2C7A6C;
+      --cta-bg: #1D1714;
+      --cta-fg: #FAF7F1;
+      --skylight: rgba(184, 83, 38, 0.055);
+      --card-shadow: 0 2px 12px rgba(36, 24, 14, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #110E0C;
+        --surface: #1B1714;
+        --surface-recessed: #221D19;
+        --ink-primary: #F3EDE2;
+        --ink-secondary: #A99C90;
+        --ink-tertiary: #8C8076;
+        --hairline: rgba(244, 234, 218, 0.10);
+        --hairline-strong: rgba(244, 234, 218, 0.18);
+        --crema: #E18649;
+        --sage: #63B0A2;
+        --cta-bg: #EFE8DC;
+        --cta-fg: #16120F;
+        --skylight: rgba(225, 134, 73, 0.075);
+        --card-shadow: none;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 18% 6%, rgba(245,185,99,0.14), transparent 36%),
-                  radial-gradient(circle at 86% 72%, rgba(94,234,212,0.11), transparent 40%),
-                  var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background-color: var(--canvas);
+      background-image: linear-gradient(180deg, var(--skylight) 0%, transparent 36%);
+      color: var(--ink-primary);
       line-height: 1.75;
       padding: 28px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 780px; margin: 0 auto; }
+    .container { max-width: 760px; margin: 0 auto; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-    .brand { color: var(--amber); font-weight: 700; text-decoration: none; font-size: 15px; }
-    .lang-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-primary);
+      font-weight: 650;
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .brand:hover { color: var(--crema); }
+    .lang-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .lang-btn {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04);
-      color: var(--muted);
-      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
+    .lang-btn:hover { border-color: var(--hairline-strong); color: var(--ink-primary); }
     .lang-btn.active {
-      background: var(--amber);
-      color: #0b0e14;
-      border-color: var(--amber);
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      border-color: var(--cta-bg);
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       border-radius: 22px;
-      padding: 30px 26px;
+      padding: 32px 28px;
+      box-shadow: var(--card-shadow);
     }
-    h1 { margin: 0 0 6px; font-size: 26px; }
-    .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
-    h2 { margin: 22px 0 6px; font-size: 16px; color: var(--teal); }
-    p { color: #d1d5db; font-size: 14.5px; margin: 0 0 12px; }
-    a { color: var(--amber); }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--ink-tertiary);
+      font-size: 13px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    h2 {
+      margin: 22px 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--crema);
+    }
+    p {
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      margin: 0 0 12px;
+    }
+    strong { color: var(--ink-primary); font-weight: 600; }
+    a { color: var(--crema); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
     .lang-section { display: none; }
     .lang-section.active { display: block; }
-    footer { margin-top: 26px; text-align: center; font-size: 12.5px; color: #6b7280; }
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+    footer a { color: var(--ink-secondary); }
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 23px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
-      <a class="brand" href="./index.html">← 轻咖好眠 MellowBean</a>
-      <div class="lang-tabs">
+      <a class="brand" href="./index.html">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <g transform="rotate(-21 14 14)">
+            <ellipse cx="14" cy="14" rx="9.2" ry="11.2" fill="currentColor" fill-opacity="0.10" style="color: var(--crema);" />
+            <ellipse cx="14" cy="14" rx="9.2" ry="11.2" stroke="currentColor" stroke-width="1.9" style="color: var(--ink-primary);" />
+            <path d="M14.7 4.9C10.1 11.4 17.9 16.6 13.3 23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--crema);" />
+          </g>
+          <circle cx="23.4" cy="6.6" r="2.0" fill="currentColor" style="color: var(--sage);" />
+        </svg>
+        <span>轻咖好眠 MellowBean</span>
+      </a>
+      <div class="lang-tabs" role="tablist">
         <button class="lang-btn active" onclick="setLang('zh')">简体中文</button>
         <button class="lang-btn" onclick="setLang('en')">English</button>
         <button class="lang-btn" onclick="setLang('ja')">日本語</button>
@@ -95,7 +175,7 @@
         <p>打开 iPhone「系统设置 → 顶部 Apple 账户 → 订阅 → 轻咖好眠」，可随时取消自动续费，当前周期结束前仍可正常使用。</p>
 
         <h2>4. 如何联系开发者反馈问题或建议？</h2>
-        <p>欢迎发邮件至 <a href="mailto:276848098@qq.com">276848098@qq.com</a>（建议附上你的 iOS 版本与具体问题描述，通常 24–48 小时内回复）。</p>
+        <p>欢迎发邮件至 <a href="mailto:276848098@qq.com">276848098@qq.com</a>（建议在应用内「设置 → 代谢参数与数据备份」中复制脱敏诊断摘要一并附上，通常 24–48 小时内回复）。</p>
       </section>
 
       <section id="lang-en" class="lang-section">
@@ -113,7 +193,7 @@
         <p>Go to iOS Settings &gt; Apple Account &gt; Subscriptions &gt; MellowBean to manage or cancel auto-renewal at any time.</p>
 
         <h2>4. Contact Developer</h2>
-        <p>Email <a href="mailto:276848098@qq.com">276848098@qq.com</a> with your iOS version and question. We typically reply within 24–48 hours.</p>
+        <p>Email <a href="mailto:276848098@qq.com">276848098@qq.com</a> with your iOS version and question (you can copy a privacy-safe diagnostic summary in Settings &gt; Metabolism &amp; Backup). We typically reply within 24–48 hours.</p>
       </section>
 
       <section id="lang-ja" class="lang-section">

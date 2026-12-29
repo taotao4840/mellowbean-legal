@@ -3,76 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>Privacy Policy · 轻咖好眠 MellowBean</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.11);
-      --amber: #f5b963;
-      --teal: #5eead4;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --canvas: #F4EFE6;
+      --surface: #FBF8F2;
+      --surface-recessed: #EAE3D6;
+      --ink-primary: #1D1714;
+      --ink-secondary: #66594F;
+      --ink-tertiary: #74685E;
+      --hairline: rgba(36, 26, 19, 0.10);
+      --hairline-strong: rgba(36, 26, 19, 0.18);
+      --crema: #B85326;
+      --sage: #2C7A6C;
+      --cta-bg: #1D1714;
+      --cta-fg: #FAF7F1;
+      --skylight: rgba(44, 122, 108, 0.055);
+      --card-shadow: 0 2px 12px rgba(36, 24, 14, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #110E0C;
+        --surface: #1B1714;
+        --surface-recessed: #221D19;
+        --ink-primary: #F3EDE2;
+        --ink-secondary: #A99C90;
+        --ink-tertiary: #8C8076;
+        --hairline: rgba(244, 234, 218, 0.10);
+        --hairline-strong: rgba(244, 234, 218, 0.18);
+        --crema: #E18649;
+        --sage: #63B0A2;
+        --cta-bg: #EFE8DC;
+        --cta-fg: #16120F;
+        --skylight: rgba(99, 176, 162, 0.075);
+        --card-shadow: none;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 18% 6%, rgba(245,185,99,0.14), transparent 36%),
-                  radial-gradient(circle at 86% 72%, rgba(94,234,212,0.11), transparent 40%),
-                  var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background-color: var(--canvas);
+      background-image: linear-gradient(180deg, var(--skylight) 0%, transparent 36%);
+      color: var(--ink-primary);
       line-height: 1.75;
       padding: 28px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 780px; margin: 0 auto; }
+    .container { max-width: 760px; margin: 0 auto; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-    .brand { color: var(--amber); font-weight: 700; text-decoration: none; font-size: 15px; }
-    .lang-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-primary);
+      font-weight: 650;
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .brand:hover { color: var(--crema); }
+    .lang-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .lang-btn {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04);
-      color: var(--muted);
-      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
+    .lang-btn:hover { border-color: var(--hairline-strong); color: var(--ink-primary); }
     .lang-btn.active {
-      background: var(--amber);
-      color: #0b0e14;
-      border-color: var(--amber);
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      border-color: var(--cta-bg);
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       border-radius: 22px;
-      padding: 30px 26px;
+      padding: 32px 28px;
+      box-shadow: var(--card-shadow);
     }
-    h1 { margin: 0 0 6px; font-size: 26px; }
-    .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
-    h2 { margin: 24px 0 8px; font-size: 17px; color: var(--teal); }
-    p, li { color: #d1d5db; font-size: 14.5px; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--ink-tertiary);
+      font-size: 13px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    h2 {
+      margin: 24px 0 8px;
+      font-size: 16.5px;
+      font-weight: 650;
+      color: var(--sage);
+    }
+    p, li {
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+    strong { color: var(--ink-primary); font-weight: 600; }
     ul { padding-left: 20px; margin: 8px 0 14px; }
     li { margin-bottom: 6px; }
-    a { color: var(--amber); }
+    a { color: var(--crema); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
     .lang-section { display: none; }
     .lang-section.active { display: block; }
-    footer { margin-top: 26px; text-align: center; font-size: 12.5px; color: #6b7280; }
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+    footer a { color: var(--ink-secondary); }
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 23px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
-      <a class="brand" href="./index.html">← 轻咖好眠 MellowBean</a>
+      <a class="brand" href="./index.html">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <g transform="rotate(-21 14 14)">
+            <ellipse cx="14" cy="14" rx="9.2" ry="11.2" fill="currentColor" fill-opacity="0.10" style="color: var(--crema);" />
+            <ellipse cx="14" cy="14" rx="9.2" ry="11.2" stroke="currentColor" stroke-width="1.9" style="color: var(--ink-primary);" />
+            <path d="M14.7 4.9C10.1 11.4 17.9 16.6 13.3 23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--crema);" />
+          </g>
+          <circle cx="23.4" cy="6.6" r="2.0" fill="currentColor" style="color: var(--sage);" />
+        </svg>
+        <span>轻咖好眠 MellowBean</span>
+      </a>
       <div class="lang-tabs" role="tablist">
         <button class="lang-btn active" onclick="setLang('zh')">简体中文</button>
         <button class="lang-btn" onclick="setLang('en')">English</button>
@@ -101,7 +180,7 @@
         <p>当你使用「轻点背面」或相册导入功能识别咖啡订单截图时，所有图像识别均通过苹果系统自带的 <strong>Apple Vision 框架在你本机离线完成</strong>。你的截图不会被上传到任何外部服务器，也不会被开发者留存。</p>
 
         <h2>4. Apple 健康（HealthKit）数据使用说明</h2>
-        <p>在你主动授权后，轻咖好眠会读取 Apple 健康中的睡眠分析、夜间心率及心率变异性（HRV）数据，用于在本机为你提供睡眠归因分析与咖啡因半衰期校准，并按需将你记录的膳食咖啡因摄入量同步写回 Apple 健康。</p>
+        <p>在你主动授权后，轻咖好眠会读取 Apple 健康中的睡眠分析、夜间心率及心率变异性（HRV）数据，用于在本机为你提供睡眠归因分析与咖啡因半衰期校准，并按需将你记录、修改或撤销的膳食咖啡因摄入量同步写回 Apple 健康。</p>
         <ul>
           <li>我们绝不将你的 Apple 健康数据上传至开发者服务器。</li>
           <li>绝不将健康数据用于广告投放、用户画像、数据交易或向任何第三方共享。</li>
@@ -137,7 +216,7 @@
         <p>When you scan a coffee order screenshot via Back Tap or Photos, text recognition runs <strong>100% offline on-device using Apple's Vision framework</strong>. Your screenshots are never uploaded to external servers or retained by the developer.</p>
 
         <h2>4. Apple Health (HealthKit) Data</h2>
-        <p>With your explicit permission, MellowBean reads Apple Health sleep analysis, nocturnal heart rate, and HRV data solely to compute personalized sleep insights and caffeine half-life calibration on your device, and optionally writes your logged dietary caffeine intake back to Apple Health.</p>
+        <p>With your explicit permission, MellowBean reads Apple Health sleep analysis, nocturnal heart rate, and HRV data solely to compute personalized sleep insights and caffeine half-life calibration on your device, and optionally writes, updates, or removes your logged dietary caffeine intake in Apple Health.</p>
         <ul>
           <li>HealthKit data is never transmitted to developer servers.</li>
           <li>HealthKit data is never used for advertising, marketing, data brokerage, or shared with third parties.</li>
@@ -173,7 +252,7 @@
         <p>背面タップや写真からの注文スクリーンショット認識は、すべて <strong>Apple Vision フレームワークにより端末内でオフライン処理</strong>されます。画像が外部サーバーへ送信されることはありません。</p>
 
         <h2>4. Apple ヘルスケア（HealthKit）データ</h2>
-        <p>お客様の許可を得た場合に限り、睡眠・夜間心拍数・HRV データを参照して端末内での睡眠分析およびカフェイン半減期の補正に利用し、必要に応じて記録したカフェイン摂取量をヘルスケアへ書き戻します。ヘルスケアデータを広告目的で使用したり第三者へ共有したりすることは一切ありません。</p>
+        <p>お客様の許可を得た場合に限り、睡眠・夜間心拍数・HRV データを参照して端末内での睡眠分析およびカフェイン半減期の補正に利用し、必要に応じて記録・編集・削除したカフェイン摂取量をヘルスケアへ同期します。ヘルスケアデータを広告目的で使用したり第三者へ共有したりすることは一切ありません。</p>
 
         <h2>5. iCloud 同期（Pro 機能）</h2>
         <p>iCloud 同期を有効にした場合、データはお客様専用の Apple iCloud コンテナ経由で同期されます。開発者が閲覧することはできません。</p>
@@ -201,7 +280,7 @@
         <p>뒷면 탭 또는 사진 불러오기를 통한 주문 스크린샷 인식은 <strong>Apple Vision 프레임워크로 기기 내에서 100% 오프라인 처리</strong>되며 외부 서버로 전송되지 않습니다.</p>
 
         <h2>4. Apple 건강(HealthKit) 데이터</h2>
-        <p>사용자가 명시적으로 허용한 경우에만 수면, 야간 심박수, HRV 데이터를 읽어 기기 내 카페인 반감기 보정에 사용하며, 필요 시 기록한 카페인 섭취량을 Apple 건강에 동기화합니다. 건강 데이터는 광고·마케팅이나 제3자 공유에 절대 사용되지 않습니다.</p>
+        <p>사용자가 명시적으로 허용한 경우에만 수면, 야간 심박수, HRV 데이터를 읽어 기기 내 카페인 반감기 보정에 사용하며, 필요 시 기록·수정·삭제한 카페인 섭취량을 Apple 건강에 동기화합니다. 건강 데이터는 광고·마케팅이나 제3자 공유에 절대 사용되지 않습니다.</p>
 
         <h2>5. iCloud 동기화 (선택적 Pro 기능)</h2>
         <p>iCloud 동기화를 켜면 사용자의 개인 Apple iCloud 컨테이너를 통해서만 기기 간 동기화되며 개발자는 접근할 수 없습니다.</p>

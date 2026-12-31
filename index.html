@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>轻咖好眠 MellowBean — Privacy Policy &amp; Support</title>
+  <title>MellowBean — Caffeine Half-Life &amp; Sleep Cutoff Calculator (iOS &amp; Apple Watch)</title>
+  <meta name="description" content="Free caffeine half-life &amp; sleep cutoff calculator. Check how much caffeine stays in your body at bedtime before you sip. Built by MellowBean — calm, local-first caffeine tracker for iOS &amp; Apple Watch." />
+  <meta property="og:title" content="MellowBean — Sleep Cutoff, Before You Sip" />
+  <meta property="og:description" content="Check tonight's caffeine residual and sleep-ready cutoff time before your next cup. 157 verified regional drinks, 100% local-first for iOS &amp; Apple Watch." />
+  <meta property="og:type" content="website" />
   <style>
     :root {
       --canvas: #F4EFE6;
@@ -13,29 +17,35 @@
       --surface-recessed: #EAE3D6;
       --ink-primary: #1D1714;
       --ink-secondary: #66594F;
-      --ink-tertiary: #74685E;
+      --ink-tertiary: #7A6E64;
       --hairline: rgba(36, 26, 19, 0.10);
-      --hairline-strong: rgba(36, 26, 19, 0.18);
+      --hairline-strong: rgba(36, 26, 19, 0.20);
       --crema: #B85326;
+      --crema-soft: rgba(184, 83, 38, 0.10);
+      --honey: #B07A34;
       --sage: #2C7A6C;
+      --sage-soft: rgba(44, 122, 108, 0.11);
       --cta-bg: #1D1714;
       --cta-fg: #FAF7F1;
       --skylight: rgba(184, 83, 38, 0.06);
-      --card-shadow: 0 2px 12px rgba(36, 24, 14, 0.06);
+      --card-shadow: 0 4px 20px rgba(36, 24, 14, 0.06);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --canvas: #110E0C;
         --surface: #1B1714;
-        --surface-elevated: #25201C;
-        --surface-recessed: #221D19;
+        --surface-elevated: #241F1B;
+        --surface-recessed: #26211D;
         --ink-primary: #F3EDE2;
-        --ink-secondary: #A99C90;
+        --ink-secondary: #AEA195;
         --ink-tertiary: #8C8076;
         --hairline: rgba(244, 234, 218, 0.10);
-        --hairline-strong: rgba(244, 234, 218, 0.18);
+        --hairline-strong: rgba(244, 234, 218, 0.20);
         --crema: #E18649;
+        --crema-soft: rgba(225, 134, 73, 0.14);
+        --honey: #D49B4B;
         --sage: #63B0A2;
+        --sage-soft: rgba(99, 176, 162, 0.14);
         --cta-bg: #EFE8DC;
         --cta-fg: #16120F;
         --skylight: rgba(225, 134, 73, 0.08);
@@ -47,60 +57,93 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
       background-color: var(--canvas);
-      background-image: linear-gradient(180deg, var(--skylight) 0%, transparent 42%);
+      background-image: linear-gradient(180deg, var(--skylight) 0%, transparent 36%);
       color: var(--ink-primary);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 18px;
+      padding: 28px 16px 48px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
+    .page {
       width: 100%;
-      max-width: 660px;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card {
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: 24px;
-      padding: 38px 30px 30px;
+      padding: 30px 28px;
       box-shadow: var(--card-shadow);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      margin-bottom: 18px;
     }
     .eyebrow-label {
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--crema);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-recessed);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface-elevated);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
     h1 {
       margin: 0 0 10px;
       font-size: 30px;
-      font-weight: 700;
+      font-weight: 750;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
     .lead {
-      margin: 0 0 24px;
+      margin: 0 0 20px;
       color: var(--ink-secondary);
-      line-height: 1.72;
+      line-height: 1.68;
       font-size: 15px;
-    }
-    .divider {
-      height: 1px;
-      background: var(--hairline);
-      margin: 0 0 22px;
     }
     .pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 0 0 24px;
+      margin-bottom: 22px;
     }
     .pill {
       display: inline-flex;
@@ -111,7 +154,7 @@
       background: var(--surface-recessed);
       color: var(--ink-secondary);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 550;
     }
     .dot {
       width: 5.5px;
@@ -121,6 +164,184 @@
     }
     .dot-crema { background: var(--crema); }
     .dot-sage { background: var(--sage); }
+
+    /* Calculator */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0 18px;
+    }
+    .preset-chip {
+      border: 1px solid var(--hairline);
+      background: var(--surface-elevated);
+      color: var(--ink-primary);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-chip:hover {
+      border-color: var(--hairline-strong);
+      transform: translateY(-1px);
+    }
+    .preset-chip.active {
+      background: var(--crema-soft);
+      border-color: var(--crema);
+      color: var(--crema);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .field {
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-val {
+      color: var(--crema);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .field input[type="number"],
+    .field input[type="time"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 18px;
+      font-weight: 700;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      padding: 0;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--crema);
+      margin: 4px 0 0;
+    }
+    .result-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .metric-num {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .metric-sub {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: 4px;
+    }
+    .tone-crema { color: var(--crema); }
+    .tone-honey { color: var(--honey); }
+    .tone-sage { color: var(--sage); }
+
+    .chart-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 14px 14px 10px;
+      margin-bottom: 14px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .chart-svg {
+      width: 100%;
+      height: 180px;
+      display: block;
+    }
+    .notice-box {
+      background: var(--crema-soft);
+      border: 1px solid rgba(184, 83, 38, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+    .notice-box strong { color: var(--ink-primary); }
+
+    .cta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--surface-recessed);
+    }
+    .cta-text strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+    .cta-text span {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-size: 13.5px;
+      font-weight: 650;
+      padding: 11px 18px;
+      border-radius: 999px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .cta-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 0 0 18px;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -135,7 +356,7 @@
       background: var(--surface-elevated);
       border: 1px solid var(--hairline);
       border-radius: 18px;
-      padding: 20px 20px 18px;
+      padding: 18px 20px;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
     a.card-link:hover {
@@ -146,12 +367,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .card-link strong {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 650;
-      color: var(--ink-primary);
     }
     .arrow {
       font-size: 14px;
@@ -159,13 +379,13 @@
       font-weight: 600;
     }
     .card-link span {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-secondary);
       line-height: 1.55;
     }
     footer {
-      margin-top: 26px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--hairline);
       display: flex;
       flex-wrap: wrap;
@@ -179,59 +399,350 @@
       text-decoration: none;
     }
     footer a:hover { color: var(--crema); }
-    @media (max-width: 480px) {
-      .wrap { padding: 28px 20px 24px; }
-      h1 { font-size: 26px; }
+    @media (max-width: 520px) {
+      .card { padding: 22px 18px; }
+      h1 { font-size: 25px; }
+      .metric-num { font-size: 25px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="eyebrow">
-      <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <g transform="rotate(-21 14 14)">
-          <ellipse cx="14" cy="14" rx="9.2" ry="11.2" fill="currentColor" fill-opacity="0.10" style="color: var(--crema);" />
-          <ellipse cx="14" cy="14" rx="9.2" ry="11.2" stroke="currentColor" stroke-width="1.8" style="color: var(--ink-primary);" />
-          <path d="M14.7 4.9C10.1 11.4 17.9 16.6 13.3 23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--crema);" />
-        </g>
-        <circle cx="23.4" cy="6.6" r="2.0" fill="currentColor" style="color: var(--sage);" />
-      </svg>
-      <span class="eyebrow-label">MellowBean · 轻咖好眠</span>
-    </div>
-
-    <h1>轻咖好眠 MellowBean</h1>
-    <p class="lead">一款纯本地优先、零账号零广告的咖啡因代谢追踪与好眠预测 iOS / watchOS 应用。涵盖全球 157 款实测饮品、24 小时实时曲线、长按入睡预演与 Apple 健康半衰期校准。</p>
-
-    <div class="pills">
-      <span class="pill"><i class="dot dot-crema"></i>24h 实时代谢曲线</span>
-      <span class="pill"><i class="dot dot-crema"></i>157 款全球实测饮品</span>
-      <span class="pill"><i class="dot dot-sage"></i>Apple 健康校准</span>
-      <span class="pill"><i class="dot dot-sage"></i>零账号纯本地隐私</span>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="grid">
-      <a class="card-link" href="./privacy.html">
-        <div class="card-top">
-          <strong>隐私政策 · Privacy Policy</strong>
-          <span class="arrow" aria-hidden="true">→</span>
+  <main class="page">
+    <!-- Hero + Interactive Calculator Card -->
+    <section class="card">
+      <div class="topbar">
+        <div class="eyebrow">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <g transform="rotate(-21 14 14)">
+              <ellipse cx="14" cy="14" rx="9.2" ry="11.2" fill="currentColor" fill-opacity="0.10" style="color: var(--crema);" />
+              <ellipse cx="14" cy="14" rx="9.2" ry="11.2" stroke="currentColor" stroke-width="1.8" style="color: var(--ink-primary);" />
+              <path d="M14.7 4.9C10.1 11.4 17.9 16.6 13.3 23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--crema);" />
+            </g>
+            <circle cx="23.4" cy="6.6" r="2.0" fill="currentColor" style="color: var(--sage);" />
+          </svg>
+          <span class="eyebrow-label">MellowBean · 轻咖好眠</span>
         </div>
-        <span>简体中文 / English / 日本語 / 한국어 四语完整隐私声明与 HealthKit 数据说明</span>
-      </a>
-      <a class="card-link" href="./support.html">
-        <div class="card-top">
-          <strong>技术支持 · Support &amp; FAQ</strong>
-          <span class="arrow" aria-hidden="true">→</span>
+        <div class="lang-switch" role="tablist" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" onclick="setLang('zh')">中文</button>
         </div>
-        <span>恢复购买、优惠码兑换、iCloud 备份迁移与独立开发者直接联系</span>
-      </a>
-    </div>
+      </div>
 
-    <footer>
-      <span>© 2026 MellowBean (轻咖好眠). All rights reserved.</span>
-      <a href="mailto:xietao518520@gmail.com">xietao518520@gmail.com</a>
-    </footer>
+      <h1 data-en="Sleep cutoff, before you sip." data-zh="喝之前，看一眼今晚几点安心睡。">Sleep cutoff, before you sip.</h1>
+      <p class="lead"
+         data-en="Free caffeine half-life &amp; sleep cutoff calculator. Pick your afternoon drink to estimate how much caffeine remains at bedtime—and when it drops below your sleep line."
+         data-zh="免费咖啡因半衰期与安心入睡计算器。选一杯下午常喝的咖啡或能量饮，即时估算睡前残余与降至安心线的时刻。">
+        Free caffeine half-life &amp; sleep cutoff calculator. Pick your afternoon drink to estimate how much caffeine remains at bedtime—and when it drops below your sleep line.
+      </p>
+
+      <div class="pills">
+        <span class="pill"><i class="dot dot-crema"></i><span data-en="Press-to-preview on iOS" data-zh="iOS 长按喝前预演">Press-to-preview on iOS</span></span>
+        <span class="pill"><i class="dot dot-crema"></i><span data-en="157 verified regional drinks" data-zh="157 款全球核验饮品">157 verified regional drinks</span></span>
+        <span class="pill"><i class="dot dot-sage"></i><span data-en="Zero account · 100% local" data-zh="零账号 · 纯本地隐私">Zero account · 100% local</span></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 data-en="Caffeine Half-Life &amp; Cutoff Calculator" data-zh="咖啡因残余与安心入睡计算器">Caffeine Half-Life &amp; Cutoff Calculator</h2>
+      <div class="preset-row" id="presetRow"></div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="doseInput">
+            <span data-en="Caffeine (mg)" data-zh="咖啡因摄入 (mg)">Caffeine (mg)</span>
+          </label>
+          <input id="doseInput" type="number" min="10" max="600" step="5" value="315" />
+        </div>
+        <div class="field">
+          <label for="drinkTime">
+            <span data-en="Drink Time" data-zh="饮用时间">Drink Time</span>
+          </label>
+          <input id="drinkTime" type="time" value="15:00" />
+        </div>
+        <div class="field">
+          <label for="bedTime">
+            <span data-en="Target Bedtime" data-zh="目标就寝">Target Bedtime</span>
+          </label>
+          <input id="bedTime" type="time" value="23:00" />
+        </div>
+        <div class="field">
+          <label for="halfLife">
+            <span data-en="Half-Life (T½)" data-zh="半衰期 (T½)">Half-Life (T½)</span>
+            <span class="field-val" id="halfLifeLabel">5.0h</span>
+          </label>
+          <input id="halfLife" type="range" min="3.0" max="8.0" step="0.1" value="5.0" />
+        </div>
+        <div class="field">
+          <label for="safeLine">
+            <span data-en="Sleep Line" data-zh="安心入睡线">Sleep Line</span>
+            <span class="field-val" id="safeLineLabel">40 mg</span>
+          </label>
+          <input id="safeLine" type="range" min="20" max="80" step="5" value="40" />
+        </div>
+      </div>
+
+      <div class="result-strip">
+        <div>
+          <div class="metric-label" id="bedResidualLabel">Remaining at 23:00</div>
+          <div class="metric-num tone-crema" id="bedResidualVal">104 mg</div>
+          <div class="metric-sub" id="bedResidualSub">Above 40 mg sleep line</div>
+        </div>
+        <div>
+          <div class="metric-label" data-en="Estimated Sleep Ready" data-zh="预计安心入睡">Estimated Sleep Ready</div>
+          <div class="metric-num tone-sage" id="sleepReadyVal">Next 06:00</div>
+          <div class="metric-sub" id="sleepReadySub">~15.0h after drinking</div>
+        </div>
+        <div>
+          <div class="metric-label" data-en="Latest Safe Cutoff" data-zh="最晚截止饮用">Latest Safe Cutoff</div>
+          <div class="metric-num tone-honey" id="latestCutoffVal">08:00</div>
+          <div class="metric-sub" id="latestCutoffSub">To be ≤ 40 mg by 23:00</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-head">
+          <span data-en="24-Hour Caffeine Decay Curve" data-zh="24 小时咖啡因衰减曲线">24-Hour Caffeine Decay Curve</span>
+          <span id="formulaTag">Remaining = Dose × 0.5^(t ÷ 5.0h)</span>
+        </div>
+        <svg class="chart-svg" id="decayChart" viewBox="0 0 640 180" role="img" aria-label="24-hour caffeine decay curve"></svg>
+      </div>
+
+      <div class="notice-box">
+        <strong data-en="Estimate &amp; Medical Notice:" data-zh="估算原理与医学提示：">Estimate &amp; Medical Notice:</strong>
+        <span data-en="Formula: Remaining = Dose × 0.5^(Elapsed ÷ Half-Life), immediate-onset decay (default 5.0h; typical healthy adult range 3–8h). The 40 mg sleep line is a personal comfort reference, not a medical standard. Pregnancy, breastfeeding, and certain medications slow caffeine clearance far beyond 3–8h—do not rely on this calculator and consult your doctor."
+              data-zh="采用一级指数衰减公式：剩余量 = 摄入量 × 0.5^(经过时间 ÷ 半衰期)，记杯即刻计入（默认 5.0h，健康成人个体差异约 3–8h）；40mg 安心线为个人作息参考值，非医学标准。孕期、哺乳期及服用特定药物时咖啡因代谢会明显变慢（可能远超 3–8h），请勿依赖本工具估算并咨询医生。">
+          Formula: Remaining = Dose × 0.5^(Elapsed ÷ Half-Life), immediate-onset decay (default 5.0h; typical healthy adult range 3–8h). The 40 mg sleep line is a personal comfort reference, not a medical standard. Pregnancy, breastfeeding, and certain medications slow caffeine clearance far beyond 3–8h—do not rely on this calculator and consult your doctor.
+        </span>
+      </div>
+
+      <div class="cta-banner">
+        <div class="cta-text">
+          <strong data-en="Want press-to-preview, Live Activities &amp; Apple Watch?" data-zh="想要长按预演、灵动岛追踪与 Apple Watch 校准？">Want press-to-preview, Live Activities &amp; Apple Watch?</strong>
+          <span data-en="MellowBean for iOS · Core tracker free forever · One-time lifetime unlock available." data-zh="轻咖好眠 MellowBean (iOS / watchOS) · 核心曲线与灵动岛永久免费 · 支持一次买断。">MellowBean for iOS · Core tracker free forever · One-time lifetime unlock available.</span>
+        </div>
+        <a class="cta-btn" href="./support.html" data-en="Get MellowBean for iOS →" data-zh="了解轻咖好眠 iOS 版 →">Get MellowBean for iOS →</a>
+      </div>
+    </section>
+
+    <!-- Legal & Support Links Card -->
+    <section class="card">
+      <div class="grid">
+        <a class="card-link" href="./privacy.html">
+          <div class="card-top">
+            <strong>Privacy Policy · 隐私政策</strong>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <span>English / 简体中文 / 日本語 / 한국어 — Local-first privacy &amp; Apple Health data boundaries</span>
+        </a>
+        <a class="card-link" href="./support.html">
+          <div class="card-top">
+            <strong>Support &amp; FAQ · 技术支持</strong>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <span>Restore purchases, iCloud backup, drink requests &amp; direct indie developer contact</span>
+        </a>
+      </div>
+
+      <footer>
+        <span>© 2026 MellowBean (轻咖好眠). All rights reserved.</span>
+        <a href="mailto:xietao518520@gmail.com">xietao518520@gmail.com</a>
+      </footer>
+    </section>
   </main>
+
+  <script>
+    const PRESETS = [
+      { id: "pike", en: "Starbucks Pike (315mg)", zh: "星巴克美式滤泡 Pike (315mg)", mg: 315, time: "15:00" },
+      { id: "celsius", en: "Celsius / Alani (200mg)", zh: "Celsius 能量饮 (200mg)", mg: 200, time: "16:00" },
+      { id: "monster", en: "Monster US/EU (160mg)", zh: "Monster 欧美罐 (160mg)", mg: 160, time: "15:00" },
+      { id: "latte", en: "Starbucks Latte (150mg)", zh: "星巴克大杯拿铁 (150mg)", mg: 150, time: "15:00" },
+      { id: "luckin", en: "Coconut Latte (140mg)", zh: "瑞幸生椰拿铁 (140mg)", mg: 140, time: "15:00" },
+      { id: "flatwhite", en: "AU Flat White (130mg)", zh: "澳白 Flat White (130mg)", mg: 130, time: "15:00" },
+      { id: "piccolo", en: "AU Piccolo (68mg)", zh: "短笛 Piccolo (68mg)", mg: 68, time: "15:00" },
+      { id: "matcha", en: "Matcha Latte (65mg)", zh: "抹茶拿铁 (65mg)", mg: 65, time: "15:00" }
+    ];
+
+    let lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+    let activePresetId = "pike";
+
+    const doseEl = document.getElementById("doseInput");
+    const drinkEl = document.getElementById("drinkTime");
+    const bedEl = document.getElementById("bedTime");
+    const hlEl = document.getElementById("halfLife");
+    const safeEl = document.getElementById("safeLine");
+
+    function parseHHMM(str) {
+      const [h, m] = (str || "15:00").split(":").map(Number);
+      return ((isNaN(h) ? 15 : h) * 60) + (isNaN(m) ? 0 : m);
+    }
+
+    function fmtClock(totalMinutes) {
+      const wrapped = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+    }
+
+    function renderPresets() {
+      const row = document.getElementById("presetRow");
+      row.innerHTML = "";
+      PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-chip" + (p.id === activePresetId ? " active" : "");
+        btn.textContent = lang === "zh" ? p.zh : p.en;
+        btn.onclick = () => {
+          activePresetId = p.id;
+          doseEl.value = p.mg;
+          drinkEl.value = p.time;
+          renderPresets();
+          updateCalc();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function setLang(next) {
+      lang = next;
+      document.documentElement.lang = next === "zh" ? "zh-Hans" : "en";
+      document.getElementById("btnEn").classList.toggle("active", next === "en");
+      document.getElementById("btnZh").classList.toggle("active", next === "zh");
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + next);
+      });
+      renderPresets();
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const dose = Math.max(10, Math.min(800, Number(doseEl.value) || 150));
+      const hl = Math.max(3.0, Math.min(8.0, Number(hlEl.value) || 5.0));
+      const safe = Math.max(20, Math.min(80, Number(safeEl.value) || 40));
+      const drinkMin = parseHHMM(drinkEl.value);
+      const bedMin = parseHHMM(bedEl.value);
+
+      document.getElementById("halfLifeLabel").textContent = hl.toFixed(1) + "h";
+      document.getElementById("safeLineLabel").textContent = safe + " mg";
+      document.getElementById("formulaTag").textContent =
+        (lang === "zh" ? "剩余 = 剂量 × 0.5^(t ÷ " : "Remaining = Dose × 0.5^(t ÷ ") + hl.toFixed(1) + "h)";
+
+      let deltaMin = bedMin - drinkMin;
+      if (deltaMin <= 0) deltaMin += 1440;
+      const hoursToBed = deltaMin / 60;
+      const residualAtBed = dose * Math.pow(0.5, hoursToBed / hl);
+      const resRounded = Math.round(residualAtBed);
+
+      const bedStr = fmtClock(bedMin);
+      document.getElementById("bedResidualLabel").textContent =
+        lang === "zh" ? `${bedStr} 睡前预计残余` : `Remaining at ${bedStr}`;
+
+      const resEl = document.getElementById("bedResidualVal");
+      resEl.textContent = `${resRounded} mg`;
+      resEl.className = "metric-num " + (resRounded > safe * 1.6 ? "tone-crema" : (resRounded > safe ? "tone-honey" : "tone-sage"));
+
+      document.getElementById("bedResidualSub").textContent = resRounded <= safe
+        ? (lang === "zh" ? `低于 ${safe} mg 安心线 · 可安心入睡` : `Below ${safe} mg sleep line · Sleep ready`)
+        : (lang === "zh" ? `高于 ${safe} mg 安心线 (+${resRounded - safe} mg)` : `Above ${safe} mg sleep line (+${resRounded - safe} mg)`);
+
+      // Time until <= safe
+      let hoursToSafe = 0;
+      if (dose > safe) {
+        hoursToSafe = hl * Math.log2(dose / safe);
+      }
+      const safeTotalMin = drinkMin + Math.round(hoursToSafe * 60);
+      const isNextDay = Math.floor(safeTotalMin / 1440) > 0;
+      const safeClock = fmtClock(safeTotalMin);
+      document.getElementById("sleepReadyVal").textContent =
+        hoursToSafe <= 0
+          ? (lang === "zh" ? "随时可睡" : "Ready now")
+          : (isNextDay ? (lang === "zh" ? `次日 ${safeClock}` : `Next ${safeClock}`) : safeClock);
+      document.getElementById("sleepReadySub").textContent =
+        hoursToSafe <= 0
+          ? (lang === "zh" ? `摄入已低于 ${safe} mg` : `Already under ${safe} mg`)
+          : (lang === "zh" ? `饮用后约 ${hoursToSafe.toFixed(1)} 小时回落` : `~${hoursToSafe.toFixed(1)}h after drinking`);
+
+      // Latest cutoff for this drink to be <= safe by bedtime
+      const cutoffMin = bedMin - Math.round(hoursToSafe * 60);
+      const cutoffClock = fmtClock(cutoffMin);
+      document.getElementById("latestCutoffVal").textContent = hoursToSafe > 24
+        ? (lang === "zh" ? "> 24h 前" : "> 24h prior")
+        : cutoffClock;
+      document.getElementById("latestCutoffSub").textContent =
+        lang === "zh" ? `此时间前喝完，${bedStr} 降至 ≤ ${safe} mg` : `Drink by this time for ≤ ${safe} mg at ${bedStr}`;
+
+      renderChart(dose, hl, safe, drinkMin, hoursToBed, hoursToSafe);
+    }
+
+    function renderChart(dose, hl, safe, drinkMin, hoursToBed, hoursToSafe) {
+      const svg = document.getElementById("decayChart");
+      const W = 640, H = 180;
+      const padL = 34, padR = 16, padT = 18, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxMg = Math.max(dose * 1.12, safe * 2.2, 120);
+
+      const xForH = h => padL + (Math.min(24, Math.max(0, h)) / 24) * plotW;
+      const yForMg = mg => padT + plotH - (Math.min(maxMg, Math.max(0, mg)) / maxMg) * plotH;
+
+      let pathD = "";
+      let areaD = "";
+      const steps = 72;
+      for (let i = 0; i <= steps; i++) {
+        const h = (i / steps) * 24;
+        const mg = dose * Math.pow(0.5, h / hl);
+        const x = xForH(h).toFixed(1);
+        const y = yForMg(mg).toFixed(1);
+        pathD += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+      }
+      areaD = `${pathD} L ${xForH(24).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${xForH(0).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      const ySafe = yForMg(safe);
+      const xBed = xForH(hoursToBed);
+      const yBed = yForMg(dose * Math.pow(0.5, hoursToBed / hl));
+      const hasSafeDot = hoursToSafe > 0 && hoursToSafe <= 24;
+      const xSafe = xForH(hoursToSafe);
+
+      let ticks = "";
+      for (let h = 0; h <= 24; h += 6) {
+        const x = xForH(h);
+        const label = fmtClock(drinkMin + h * 60);
+        ticks += `<line x1="${x}" y1="${padT + plotH}" x2="${x}" y2="${padT + plotH + 4}" stroke="currentColor" stroke-opacity="0.22" />`;
+        ticks += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.55">${label}</text>`;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--crema)" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="var(--crema)" stop-opacity="0.01" />
+          </linearGradient>
+          <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--crema)" />
+            <stop offset="65%" stop-color="var(--honey)" />
+            <stop offset="100%" stop-color="var(--sage)" />
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${ySafe.toFixed(1)}" x2="${W - padR}" y2="${ySafe.toFixed(1)}" stroke="var(--sage)" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.75" />
+        <text x="${W - padR}" y="${(ySafe - 5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--sage)">${safe}mg</text>
+        <line x1="${xBed.toFixed(1)}" y1="${padT}" x2="${xBed.toFixed(1)}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.24" stroke-dasharray="3 3" />
+        <path d="${areaD}" fill="url(#areaGrad)" />
+        <path d="${pathD}" fill="none" stroke="url(#strokeGrad)" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="${xBed.toFixed(1)}" cy="${yBed.toFixed(1)}" r="5" fill="var(--surface-elevated)" stroke="var(--crema)" stroke-width="2.4" />
+        ${hasSafeDot ? `<circle cx="${xSafe.toFixed(1)}" cy="${ySafe.toFixed(1)}" r="4.5" fill="var(--surface-elevated)" stroke="var(--sage)" stroke-width="2.2" />` : ""}
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.16" />
+        ${ticks}
+        <text x="${padL - 6}" y="${padT + 8}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.5">${Math.round(maxMg)}</text>
+        <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.5">0</text>
+      `;
+    }
+
+    doseEl.addEventListener("input", () => { activePresetId = ""; renderPresets(); updateCalc(); });
+    drinkEl.addEventListener("input", updateCalc);
+    bedEl.addEventListener("input", updateCalc);
+    hlEl.addEventListener("input", updateCalc);
+    safeEl.addEventListener("input", updateCalc);
+
+    setLang(lang);
+  </script>
 </body>
 </html>
